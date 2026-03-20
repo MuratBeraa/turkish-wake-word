@@ -1,0 +1,22 @@
+# Ses kayıtları ve modeller — kişisel veri
+backend/recordings/
+
+# Negatif örnekler — büyük veri seti (2GB+)
+data/negatives/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+env/
+
+# Geliştirme araçları
+.vscode/
+.idea/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

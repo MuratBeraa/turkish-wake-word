@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turkish Wake Word</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="page">
+
+    <span class="badge">turkish-wake-word</span>
+
+    <h1 class="main-title">Kendi uyandırma kelimeni oluştur</h1>
+    <p class="subtitle">
+      Birkaç ses kaydı yeterli. Modelini eğit, Python asistanına tak.
+    </p>
+
+    <!-- Wake word girişi -->
+    <div class="input-wrap">
+      <p class="section-label">Uyandırma kelimen</p>
+      <input
+        class="word-input"
+        type="text"
+        placeholder="örn: Hermes"
+        id="wakeword"
+        oninput="updateWord(this.value)"
+        autocomplete="off"
+      />
+    </div>
+
+    <!-- Mikrofon bölümü -->
+    <p class="section-label">Ses kaydı</p>
+    <div class="mic-section">
+      <p class="counter">
+        <span id="rec-count">0</span> / 10 kayıt tamamlandı
+      </p>
+      <div class="progress-track">
+        <div class="progress-fill" id="prog"></div>
+      </div>
+      <button class="mic-btn" id="mic-btn" onclick="toggleRec()">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <rect x="9" y="2" width="6" height="12" rx="3"/>
+          <path d="M5 10a7 7 0 0 0 14 0"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+          <line x1="8" y1="22" x2="16" y2="22"/>
+        </svg>
+      </button>
+      <p class="mic-hint" id="mic-hint">
+        Butona bas, "<span id="word-display">Hermes</span>" de, bırak
+      </p>
+    </div>
+
+    <!-- Ayırıcı -->
+    <div class="divider">veya</div>
+
+    <!-- Dosya yükleme -->
+    <p class="section-label">Dosya yükle</p>
+    <div
+      class="drop-zone"
+      id="drop-zone"
+      ondragover="onDragOver(event)"
+      ondragleave="onDragLeave(event)"
+      ondrop="onDrop(event)"
+      onclick="document.getElementById('file-input').click()"
+    >
+      <svg class="drop-icon" viewBox="0 0 32 32" fill="none"
+        stroke="currentColor" stroke-width="1.2">
+        <path d="M10 22H7a5 5 0 0 1 0-10h1a7 7 0 0 1 13.5-2A5.5 5.5 0 0 1 25 21h-3"/>
+        <polyline points="12 16 16 12 20 16"/>
+        <line x1="16" y1="12" x2="16" y2="24"/>
+      </svg>
+      <p class="drop-title">Ses dosyalarını buraya sürükle</p>
+      <p class="drop-sub">.wav · .mp3 · .ogg — her biri max 5 sn</p>
+    </div>
+    <input type="file" id="file-input" accept=".wav,.mp3,.ogg" multiple hidden onchange="onFileSelect(event)" />
+
+    <!-- Yüklenen dosyalar listesi -->
+    <ul class="file-list" id="file-list"></ul>
+
+    <!-- Gizlilik notu -->
+    <div class="privacy-note">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"
+        stroke="#534AB7" stroke-width="1.5" style="flex-shrink:0;margin-top:1px">
+        <path d="M8 1L2 4v4c0 3.5 2.5 6 6 7.5C14 14 16 11.5 16 8V4L8 1z"/>
+      </svg>
+      <p class="privacy-text">
+        Ses kayıtların sadece senin bilgisayarında işlenir. Hiçbir sunucuya gönderilmez.
+      </p>
+    </div>
+
+    <!-- Eğit butonu -->
+    <button class="train-btn" id="train-btn" disabled onclick="trainModel()">
+      Modeli eğit
+    </button>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
